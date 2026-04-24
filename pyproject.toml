@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robat-forwarder"
+version = "0.1.0"
+description = "Standalone Discord forwarder service for ROBAT."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+authors = [{ name = "ROBAT contributors" }]
+dependencies = [
+  "discord.py-self",
+  "httpx",
+  "pydantic==2.10.4",
+  "pydantic-settings==2.7.1",
+  "python-dotenv==1.0.1",
+]
+
+[project.scripts]
+robat-forwarder = "forwarder.main:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.11",
+]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["forwarder", "forwarder.*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests/unit"]
+python_files = ["test_*.py"]
+python_classes = ["*Tests"]
+python_functions = ["test_*"]
+addopts = "-q -ra"
+filterwarnings = [
+  "ignore:'audioop' is deprecated and slated for removal in Python 3.13:DeprecationWarning",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["forwarder"]

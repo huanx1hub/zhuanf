@@ -1,0 +1,2 @@
+[console_scripts]
+robat-forwarder = forwarder.main:main
